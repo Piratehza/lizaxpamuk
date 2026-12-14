@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Pour Liza</title>
+<meta name="claude:search" content="Invitation ludique à composer un week-end de retrouvailles entre Bruges et Lyon. On choisit le lieu, la période, les activités et le contenu du sac, et un billet se remplit au fur et à mesure avant d'être copié pour l'envoyer. Ambiance rose et encre, avec un chat illustré qui commente.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FDE9F1">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='14' width='56' height='36' rx='6' fill='%2317121A'/%3E%3Ccircle cx='4' cy='32' r='6' fill='%23FDE9F1'/%3E%3Ccircle cx='60' cy='32' r='6' fill='%23FDE9F1'/%3E%3Cpath d='M24 22v20' stroke='%23FF5FA2' stroke-width='3' stroke-dasharray='3 3'/%3E%3Ccircle cx='40' cy='32' r='7' fill='%23FF5FA2'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Caprasimo&family=Commissioner:wght@400;500;600&family=Martian+Mono:wght@400;500&display=swap">
+<style>
+  :root {
+    color-scheme: light;
+    -webkit-text-size-adjust: 100%;
+    --ground: #FDE9F1;
+    --paper: #FFF8FB;
+    --ink: #17121A;
+    --muted: #7A5568;
+    --line: #F0C3D5;
+    --rose: #E8337F;
+    --rose-text: #B0175A;
+    --rose-soft: #FBD2E3;
+    --sun: #F2B33D;
+    --sun-soft: #FFF1D1;
+    --sun-ink: #6A4506;
+    --ticket: #17121A;
+    --ticket-2: #2A2026;
+    --ticket-ink: #FDE9F1;
+    --ticket-muted: #C79BB0;
+    --ticket-line: #4A3440;
+    --stamp: #FF5FA2;
+    --shadow: 0 22px 44px -24px rgba(122, 20, 70, .55);
+    --display: "Caprasimo", "Cooper Black", Georgia, serif;
+    --body: "Commissioner", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --mono: "Martian Mono", ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  * { box-sizing: border-box; min-width: 0; -webkit-tap-highlight-color: transparent; }
+  body { margin: 0; background: var(--ground); color: var(--ink); font: 400 1.0625rem/1.6 var(--body); -webkit-font-smoothing: antialiased; overflow-x: clip; }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: calc(env(safe-area-inset-top, 0px) + 32px) 20px 64px; }
+  h1, h2, h3 { font-family: var(--display); font-weight: 400; margin: 0; text-wrap: balance; line-height: 1.08; }
+  p { margin: 0; }
+  .mono { font-family: var(--mono); font-size: .72rem; letter-spacing: .07em; text-transform: uppercase; }
+  button, label { touch-action: manipulation; }
+
+  /* En-tête */
+  .hero { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px 40px; align-items: center; padding-bottom: 28px; }
+  .hero .mono { color: var(--rose-text); }
+  .hero h1 { font-size: clamp(2.4rem, 7vw, 4.6rem); margin-block: 12px 18px; letter-spacing: -.01em; }
+  .hero h1 em { font-style: normal; color: var(--rose); }
+  .lede { max-width: 32em; font-size: 1.15rem; }
+  .lede + .lede { margin-top: 10px; color: var(--muted); font-size: 1rem; }
+
+  .pamuk { position: relative; justify-self: center; width: min(100%, 300px); display: grid; justify-items: center; }
+  .pamuk-btn { appearance: none; border: 0; background: none; padding: 0; cursor: pointer; width: 100%; transform: rotate(-6deg); filter: drop-shadow(0 14px 18px rgba(176, 23, 90, .22)); transition: transform .25s cubic-bezier(.3, 1.6, .5, 1); animation: sticker .7s cubic-bezier(.3, 1.5, .5, 1) both; }
+  .pamuk-btn:hover { transform: rotate(-3deg) scale(1.02); }
+  .pamuk-btn:active { transform: rotate(-9deg) scale(.96); }
+  .pamuk-btn:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; border-radius: 20px; }
+  .pamuk-btn svg { width: 100%; height: auto; display: block; }
+  @keyframes sticker { from { transform: rotate(-20deg) scale(.6); opacity: 0; } to { transform: rotate(-6deg) scale(1); opacity: 1; } }
+  .bubble { position: absolute; top: -4px; right: -6px; max-width: 64%; padding: 8px 12px; background: var(--ink); color: var(--ticket-ink); border-radius: 14px 14px 14px 4px; font-size: .88rem; font-weight: 500; line-height: 1.3; transform: rotate(3deg); }
+  .bubble.pop { animation: pop .35s cubic-bezier(.3, 1.6, .5, 1); }
+  @keyframes pop { from { transform: rotate(3deg) scale(.7); } to { transform: rotate(3deg) scale(1); } }
+  .pamuk-hint { margin-top: 4px; color: var(--muted); font-size: .66rem; }
+
+  /* Distancomètre */
+  .gauge { margin-bottom: 44px; padding: 24px; background: var(--paper); border-radius: 22px; box-shadow: 0 1px 0 var(--line); }
+  .gauge h2 { font-size: clamp(1.4rem, 4vw, 1.8rem); margin-bottom: 4px; }
+  .gauge > p { color: var(--muted); margin-bottom: 18px; }
+  .row { display: grid; grid-template-columns: minmax(0, 11em) minmax(0, 1fr) 6.5em; gap: 14px; align-items: center; padding-block: 8px; }
+  .row b { font-weight: 500; }
+  .row small { display: block; color: var(--muted); font-size: .85rem; }
+  .track { height: 16px; border-radius: 999px; background: var(--ground); overflow: hidden; }
+  .fill { height: 100%; border-radius: 999px; background: var(--muted); transform-origin: left; animation: grow 1s cubic-bezier(.3, 1.2, .5, 1) both; }
+  .fill.now { background: var(--ink); }
+  .fill.felt { background: var(--rose); }
+  .km { font-family: var(--mono); font-size: .85rem; text-align: right; font-variant-numeric: tabular-nums; }
+  .row.felt .km { color: var(--rose-text); font-weight: 500; }
+  @keyframes grow { from { transform: scaleX(0); } }
+
+  /* Mise en page */
+  .layout { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 48px; align-items: start; }
+  .steps { display: grid; gap: 44px; }
+  .steps > section { scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+  .step-head { display: grid; gap: 6px; margin-bottom: 16px; }
+  .step-head .mono { display: flex; align-items: center; gap: 8px; color: var(--rose-text); }
+  .step-head .mono::before { content: ""; width: 18px; height: 2px; background: var(--rose); border-radius: 2px; }
+  .step-head h2 { font-size: clamp(1.75rem, 5vw, 2.3rem); }
+  .step-head p { color: var(--muted); max-width: 38em; }
+
+  /* Cartes de choix */
+  .choices { display: grid; gap: 12px; }
+  .choices.cols { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .choice { position: relative; display: block; cursor: pointer; }
+  .choice input { position: absolute; opacity: 0; pointer-events: none; }
+  .choice-body { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 14px; height: 100%; padding: 18px; background: var(--paper); border: 2px solid transparent; border-radius: 18px; box-shadow: 0 1px 0 var(--line); transition: border-color .2s, background-color .2s, transform .15s; }
+  .choice:active .choice-body { transform: scale(.985); }
+  .choice input:checked + .choice-body { border-color: var(--ink); background: var(--rose-soft); }
+  .choice input:focus-visible + .choice-body { outline: 3px solid var(--rose); outline-offset: 3px; }
+  .blaze { grid-row: span 3; width: 34px; height: 24px; margin-top: 3px; }
+  .choice h3 { font-size: 1.32rem; }
+  .choice .kicker { color: var(--rose-text); font-size: .64rem; }
+  .choice p { font-size: 1rem; }
+  .facts { grid-column: 2; margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px; }
+  .facts span { padding: 4px 9px; border-radius: 999px; background: var(--ground); font-family: var(--mono); font-size: .66rem; font-variant-numeric: tabular-nums; }
+  .aside-note { grid-column: 2; margin-top: 6px; color: var(--rose-text); font-size: .92rem; font-style: italic; }
+  .tick { display: none; }
+  .choices.cols .choice-body { grid-template-columns: minmax(0, 1fr) auto; }
+  .choices.cols .tick { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; border: 2px solid var(--line); color: transparent; grid-row: 1; grid-column: 2; transition: background-color .2s, border-color .2s; }
+  .choices.cols input:checked + .choice-body .tick { background: var(--ink); border-color: var(--ink); color: var(--ticket-ink); }
+  .choices.cols h3 { font-size: 1.16rem; grid-column: 1; align-self: center; }
+  .choices.cols p { grid-column: 1 / -1; color: var(--muted); }
+
+  .pack { display: flex; flex-wrap: wrap; gap: 10px; }
+  .pill { position: relative; cursor: pointer; }
+  .pill input { position: absolute; opacity: 0; pointer-events: none; }
+  .pill span { display: inline-flex; align-items: center; gap: 10px; min-height: 46px; padding: 10px 18px; border-radius: 999px; background: var(--paper); border: 2px solid transparent; box-shadow: 0 1px 0 var(--line); font-size: 1rem; transition: background-color .2s, transform .15s; }
+  .pill:active span { transform: scale(.97); }
+  .pill span::before { content: ""; flex: none; width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--muted); }
+  .pill input:checked + span { background: var(--ink); color: var(--ticket-ink); }
+  .pill input:checked + span::before { background: var(--stamp); border-color: var(--stamp); }
+  .pill input:focus-visible + span { outline: 3px solid var(--rose); outline-offset: 2px; }
+  .empty { padding: 18px; border: 2px dashed var(--line); border-radius: 18px; color: var(--muted); }
+
+  /* Bon pour L'Escala */
+  .voucher { position: relative; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 28px; padding: 26px; background: var(--sun-soft); border: 2px solid var(--sun); border-radius: 8px; }
+  .voucher::before, .voucher::after { content: ""; position: absolute; top: 50%; width: 22px; height: 22px; background: var(--ground); border: 2px solid var(--sun); border-radius: 50%; transform: translateY(-50%); }
+  .voucher::before { left: -12px; clip-path: inset(0 0 0 50%); }
+  .voucher::after { right: -12px; clip-path: inset(0 50% 0 0); }
+  .voucher .mono { color: var(--sun-ink); }
+  .voucher h2 { font-size: clamp(1.7rem, 5vw, 2.3rem); margin-block: 6px 12px; }
+  .voucher p { max-width: 36em; }
+  .voucher .validity { margin-top: 14px; color: var(--sun-ink); font-family: var(--mono); font-size: .66rem; letter-spacing: .04em; }
+  .sunmark { width: 84px; height: 84px; align-self: start; }
+  .voucher .pack { grid-column: 1 / -1; }
+  .voucher .pill span { box-shadow: none; }
+  .voucher .pill input:checked + span { background: var(--sun); color: #2B1A02; }
+  .voucher .pill input:checked + span::before { background: #2B1A02; border-color: #2B1A02; }
+
+  /* Billet */
+  .ticket-col { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 20px); scroll-margin-top: calc(env(safe-area-inset-top, 0px) + 16px); }
+  .ticket { position: relative; background: var(--ticket); color: var(--ticket-ink); border-radius: 20px; box-shadow: var(--shadow); overflow: hidden; }
+  .t-head { display: flex; justify-content: space-between; gap: 12px; padding: 14px 22px; background: var(--rose); color: var(--ticket); }
+  .t-route { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: end; gap: 10px; padding: 22px 22px 6px; }
+  .t-route small, .t-fields dt { display: block; color: var(--ticket-muted); font-family: var(--mono); font-size: .6rem; letter-spacing: .09em; text-transform: uppercase; }
+  .t-route b { display: block; font-family: var(--display); font-weight: 400; font-size: 1.45rem; line-height: 1.15; overflow-wrap: anywhere; }
+  .t-route > div:last-child { text-align: right; }
+  .t-route svg { width: 34px; height: 14px; margin-bottom: 8px; color: var(--stamp); }
+  .pending { color: var(--ticket-muted); }
+  .t-fields { margin: 0; padding: 12px 22px 20px; display: grid; gap: 12px; }
+  .t-fields > div { display: grid; gap: 2px; }
+  .t-fields dd { margin: 0; font-size: .96rem; }
+  .t-perf { position: relative; height: 0; border-top: 2px dashed var(--ticket-line); margin-inline: 18px; }
+  .t-perf::before, .t-perf::after { content: ""; position: absolute; top: -12px; width: 22px; height: 22px; border-radius: 50%; background: var(--ground); }
+  .t-perf::before { left: -30px; }
+  .t-perf::after { right: -30px; }
+  .t-stub { padding: 20px 22px 22px; display: grid; gap: 10px; }
+  .send { appearance: none; border: 0; cursor: pointer; min-height: 54px; padding: 14px 18px; border-radius: 14px; background: var(--stamp); color: var(--ticket); font: 600 1.05rem var(--body); transition: transform .15s, opacity .2s; }
+  .send:hover:not(:disabled) { transform: translateY(-1px); }
+  .send:active:not(:disabled) { transform: scale(.98); }
+  .send:focus-visible { outline: 3px solid var(--ticket-ink); outline-offset: 3px; }
+  .send:disabled { opacity: .4; cursor: not-allowed; }
+  .status { font-size: .88rem; color: var(--ticket-muted); min-height: 1.3em; }
+  .status.ok { color: var(--stamp); font-weight: 500; }
+  .fallback { width: 100%; min-height: 160px; padding: 10px; border-radius: 10px; border: 1.5px solid var(--ticket-line); background: var(--ticket-2); color: var(--ticket-ink); font: 16px/1.5 var(--mono); resize: vertical; }
+  .stamp { position: absolute; right: 18px; top: 112px; padding: 8px 14px 6px; border: 3px solid var(--stamp); border-radius: 10px; color: var(--stamp); text-align: center; font-family: var(--mono); font-weight: 500; font-size: .95rem; letter-spacing: .14em; text-transform: uppercase; line-height: 1.3; transform: rotate(-12deg); pointer-events: none; animation: stamp .45s cubic-bezier(.2, 1.6, .4, 1) both; }
+  .stamp span { display: block; font-size: .64rem; letter-spacing: .08em; }
+  @keyframes stamp { from { transform: rotate(-12deg) scale(1.8); opacity: 0; } to { transform: rotate(-12deg) scale(1); opacity: .95; } }
+
+  /* Barre du bas (téléphone) */
+  .bar { position: fixed; left: 0; right: 0; bottom: 0; z-index: 10; display: none; padding: 10px 16px calc(env(safe-area-inset-bottom, 0px) + 10px); background: rgba(23, 18, 26, .94); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); color: var(--ticket-ink); transition: transform .3s ease; }
+  .bar.away { transform: translateY(110%); }
+  .bar-inner { max-width: 640px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+  .bar-text { flex: 1; display: grid; gap: 1px; }
+  .bar-text b { font-weight: 500; font-size: .95rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .dots { display: flex; gap: 5px; }
+  .dots i { width: 22px; height: 4px; border-radius: 2px; background: var(--ticket-line); }
+  .dots i.on { background: var(--stamp); }
+  .bar-btn { appearance: none; border: 0; cursor: pointer; flex: none; min-height: 44px; padding: 10px 16px; border-radius: 12px; background: var(--stamp); color: var(--ticket); font: 600 .95rem var(--body); }
+  .bar-btn:focus-visible { outline: 3px solid var(--ticket-ink); outline-offset: 2px; }
+
+  footer { margin-top: 56px; padding-top: 22px; border-top: 2px dashed var(--line); display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; color: var(--muted); font-size: .88rem; }
+  footer .sig { font-family: var(--display); font-size: 1.4rem; color: var(--ink); }
+
+  @media (max-width: 900px) {
+    .wrap { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 110px); }
+    .hero { grid-template-columns: 1fr; }
+    .pamuk { order: -1; width: min(72%, 250px); }
+    .layout { grid-template-columns: 1fr; gap: 44px; }
+    .ticket-col { position: static; }
+    .bar { display: block; }
+  }
+  @media (max-width: 560px) {
+    .wrap { padding-inline: 16px; padding-top: calc(env(safe-area-inset-top, 0px) + 18px); }
+    .hero h1 { font-size: clamp(2.3rem, 11.5vw, 3rem); }
+    .lede { font-size: 1.08rem; }
+    .gauge { padding: 20px 18px; }
+    .row { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 12px; }
+    .row .track { grid-column: 1 / -1; grid-row: 2; }
+    .choice-body { padding: 16px; }
+    .voucher { grid-template-columns: 1fr; padding: 22px 20px; }
+    .sunmark { display: none; }
+    .t-route b { font-size: 1.3rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="hero">
+    <div>
+      <p class="mono">Hiver 2026 · deux déménagements</p>
+      <h1>Liza à Bruges, moi à Lyon&nbsp;: on <em>se&nbsp;rapproche</em>.</h1>
+      <p class="lede">Tu fais tes cartons pour Bruges, je pose les miens à Lyon. Sur la carte, on vient de prendre 280 km de plus. Mais ça fait des semaines qu'on se parle, alors j'ai décidé que ça comptait comme se rapprocher.</p>
+      <p class="lede">Le moment parfait pour enfin se voir en vrai. Même principe que la dernière fois&nbsp;: tu choisis, tu composes, tu m'envoies ton billet. Et toujours zéro pression.</p>
+    </div>
+    <div class="pamuk">
+      <button class="pamuk-btn" id="pamuk" type="button" aria-label="Pamuk, le chat tigré, a quelque chose à te dire">
+        <svg viewBox="0 0 240 250" aria-hidden="true">
+          <defs>
+            <g id="silhouette">
+              <rect x="34" y="156" width="172" height="80" rx="16"/>
+              <ellipse cx="120" cy="136" rx="50" ry="44"/>
+              <path d="M84 66 L90 22 L118 48 Z"/>
+              <path d="M156 66 L150 22 L122 48 Z"/>
+              <circle cx="120" cy="84" r="42"/>
+              <path d="M160 156 C204 152 210 108 182 96" fill="none" stroke-width="34" stroke-linecap="round"/>
+              <rect x="124" y="96" width="54" height="28" rx="4" transform="rotate(14 151 110)"/>
+            </g>
+          </defs>
+          <use href="#silhouette" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="16" stroke-linejoin="round"/>
+          <rect x="34" y="156" width="172" height="80" rx="16" fill="#17121A"/>
+          <rect x="62" y="156" width="10" height="80" fill="#FF5FA2"/>
+          <rect x="168" y="156" width="10" height="80" fill="#FF5FA2"/>
+          <text x="120" y="222" text-anchor="middle" fill="#FDE9F1" font-family="Martian Mono, ui-monospace, monospace" font-size="9" letter-spacing=".5">STRAS → BRUGES</text>
+          <path d="M160 156 C204 152 210 108 182 96" fill="none" stroke="#17121A" stroke-width="18" stroke-linecap="round"/>
+          <path d="M160 156 C204 152 210 108 182 96" fill="none" stroke="#9C98A1" stroke-width="10" stroke-linecap="round"/>
+          <path d="M160 156 C204 152 210 108 182 96" fill="none" stroke="#4E4A55" stroke-width="10" stroke-dasharray="5 9" stroke-dashoffset="-6"/>
+          <ellipse cx="120" cy="136" rx="50" ry="44" fill="#9C98A1" stroke="#17121A" stroke-width="4"/>
+          <ellipse cx="120" cy="146" rx="24" ry="27" fill="#E6E1E8"/>
+          <path d="M77 122 Q87 126 89 137 M73 139 Q84 143 86 154 M163 122 Q153 126 151 137 M167 139 Q156 143 154 154" fill="none" stroke="#4E4A55" stroke-width="4" stroke-linecap="round"/>
+          <ellipse cx="104" cy="176" rx="15" ry="10" fill="#9C98A1" stroke="#17121A" stroke-width="4"/>
+          <ellipse cx="136" cy="176" rx="15" ry="10" fill="#9C98A1" stroke="#17121A" stroke-width="4"/>
+          <path d="M99 178 v6 M109 178 v6 M131 178 v6 M141 178 v6" fill="none" stroke="#17121A" stroke-width="2" stroke-linecap="round"/>
+          <path d="M84 66 L90 22 L118 48 Z" fill="#9C98A1" stroke="#17121A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M156 66 L150 22 L122 48 Z" fill="#9C98A1" stroke="#17121A" stroke-width="4" stroke-linejoin="round"/>
+          <path d="M92 58 L95 36 L109 49 Z" fill="#FF8FBF"/>
+          <path d="M148 58 L145 36 L131 49 Z" fill="#FF8FBF"/>
+          <circle cx="120" cy="84" r="42" fill="#9C98A1" stroke="#17121A" stroke-width="4"/>
+          <path d="M106 64 L111 53 L120 61 L129 53 L134 64" fill="none" stroke="#4E4A55" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M81 70 L94 73 M79 79 L92 80 M159 70 L146 73 M161 79 L148 80" fill="none" stroke="#4E4A55" stroke-width="3.5" stroke-linecap="round"/>
+          <ellipse cx="120" cy="101" rx="23" ry="15" fill="#E6E1E8"/>
+          <ellipse cx="103" cy="82" rx="5" ry="7" fill="#17121A"/>
+          <ellipse cx="137" cy="82" rx="5" ry="7" fill="#17121A"/>
+          <circle cx="105" cy="79" r="1.8" fill="#FFFFFF"/>
+          <circle cx="139" cy="79" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="92" cy="97" rx="7" ry="4.5" fill="#FF8FBF"/>
+          <ellipse cx="148" cy="97" rx="7" ry="4.5" fill="#FF8FBF"/>
+          <path d="M115 93 L125 93 L120 99 Z" fill="#E8337F" stroke="#17121A" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M120 99 Q116 105 110 103 M120 99 Q124 105 130 103" fill="none" stroke="#17121A" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M98 94 L66 88 M98 100 L66 104 M142 94 L174 88 M142 100 L174 104" fill="none" stroke="#17121A" stroke-width="2" stroke-linecap="round"/>
+          <g transform="rotate(14 151 110)">
+            <rect x="124" y="96" width="54" height="28" rx="4" fill="#FF5FA2" stroke="#17121A" stroke-width="3"/>
+            <path d="M138 99 V121" stroke="#17121A" stroke-width="1.5" stroke-dasharray="2.5 2.5"/>
+            <text x="158" y="114" text-anchor="middle" fill="#17121A" font-family="Martian Mono, ui-monospace, monospace" font-size="8.5" font-weight="500">2027</text>
+          </g>
+        </svg>
+      </button>
+      <p class="bubble" id="bubble" aria-live="polite">Miaou&nbsp;?</p>
+      <p class="mono pamuk-hint">Pamuk · touche-le</p>
+    </div>
+  </header>
+
+  <section class="gauge" aria-labelledby="h-gauge">
+    <h2 id="h-gauge">Le distancomètre officiel</h2>
+    <p>Mesures certifiées par Pamuk, qui n'a jamais su lire une carte.</p>
+    <div class="row">
+      <div><b>Lille ↔ Strasbourg</b><small>avant</small></div>
+      <div class="track"><div class="fill" style="width:65%"></div></div>
+      <span class="km">≈ 520 km</span>
+    </div>
+    <div class="row">
+      <div><b>Lyon ↔ Bruges</b><small>maintenant</small></div>
+      <div class="track"><div class="fill now" style="width:100%"></div></div>
+      <span class="km">≈ 800 km</span>
+    </div>
+    <div class="row felt">
+      <div><b>Distance ressentie</b><small>après des semaines de messages</small></div>
+      <div class="track"><div class="fill felt" style="width:3%"></div></div>
+      <span class="km">≈ 0 km</span>
+    </div>
+  </section>
+
+  <div class="layout">
+    <main class="steps">
+      <section id="step-ou" aria-labelledby="h-ou">
+        <div class="step-head">
+          <span class="mono">Étape 1 sur 4</span>
+          <h2 id="h-ou">Où est-ce qu'on se voit&nbsp;?</h2>
+        </div>
+        <div class="choices" id="places"></div>
+      </section>
+
+      <section id="step-quand" aria-labelledby="h-quand">
+        <div class="step-head">
+          <span class="mono">Étape 2 sur 4</span>
+          <h2 id="h-quand">Quand&nbsp;?</h2>
+          <p>Je sais, tu viens d'arriver. Prends le temps de défaire tes cartons, je ne vais nulle part (enfin, si, à Lyon, mais c'est fait).</p>
+        </div>
+        <div class="pack" id="when"></div>
+      </section>
+
+      <section id="step-quoi" aria-labelledby="h-quoi">
+        <div class="step-head">
+          <span class="mono">Étape 3 sur 4</span>
+          <h2 id="h-quoi">Qu'est-ce qu'on fait&nbsp;?</h2>
+          <p>Coche tout ce qui te tente, même tout.</p>
+        </div>
+        <div id="activities"></div>
+      </section>
+
+      <section id="step-sac" aria-labelledby="h-sac">
+        <div class="step-head">
+          <span class="mono">Étape 4 sur 4</span>
+          <h2 id="h-sac">Qu'est-ce qu'on met dans le sac&nbsp;?</h2>
+          <p>Je coche selon ton programme, tu décoches ce que tu veux.</p>
+        </div>
+        <div id="pack"></div>
+      </section>
+
+      <section class="voucher" aria-labelledby="h-escala">
+        <div>
+          <span class="mono">Bon pour un week-end · toujours valable</span>
+          <h2 id="h-escala">L'Escala tient toujours</h2>
+          <p>Le bon n'a pas expiré avec les déménagements&nbsp;: la maison de mon père sur la Costa Brava, le chemin de ronda jusqu'aux ruines d'Empúries, les anchois, les criques. Bonne nouvelle&nbsp;: depuis Lyon, c'est même plus près.</p>
+          <p class="validity">VALIDITÉ : QUAND TU VEUX · TRANSFÉRABLE DE STRASBOURG À BRUGES · NON REMBOURSABLE (MAIS ÉCHANGEABLE)</p>
+        </div>
+        <svg class="sunmark" viewBox="0 0 88 88" aria-hidden="true">
+          <circle cx="44" cy="44" r="18" fill="#F2B33D"/>
+          <path d="M44 8v10M44 70v10M8 44h10M70 44h10M18.5 18.5l7 7M62.5 62.5l7 7M18.5 69.5l7-7M62.5 25.5l7-7" fill="none" stroke="#F2B33D" stroke-width="4" stroke-linecap="round"/>
+        </svg>
+        <div class="pack" role="radiogroup" aria-label="Que faire du bon pour L'Escala">
+          <label class="pill"><input type="radio" name="spain" id="spain-garde" value="Je garde le bon pour plus tard"><span>Je le garde précieusement</span></label>
+          <label class="pill"><input type="radio" name="spain" id="spain-printemps" value="On vise le printemps"><span>On vise le printemps</span></label>
+          <label class="pill"><input type="radio" name="spain" id="spain-voir" value="On en reparle quand on se sera vus"><span>On en reparle après s'être vus</span></label>
+        </div>
+      </section>
+    </main>
+
+    <aside class="ticket-col" id="ticket-col" aria-label="Ton billet">
+      <div class="ticket" id="ticket">
+        <div class="t-head"><span class="mono">Billet retrouvailles</span><span class="mono">N° BRU·LYS</span></div>
+        <div class="t-route">
+          <div><small>De</small><b id="t-from">Bruges &amp; Lyon</b></div>
+          <svg viewBox="0 0 34 14" aria-hidden="true"><path d="M1 7h30M25 1l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><small>À</small><b id="t-to" class="pending">à choisir</b></div>
+        </div>
+        <dl class="t-fields">
+          <div><dt>Passagère</dt><dd>Liza</dd></div>
+          <div><dt>Quand</dt><dd id="t-when" class="pending">à choisir</dd></div>
+          <div><dt>Programme</dt><dd id="t-prog" class="pending">à composer</dd></div>
+          <div><dt>Dans le sac</dt><dd id="t-pack" class="pending">rien pour l'instant</dd></div>
+          <div><dt>Invité d'honneur</dt><dd id="t-pamuk">Pamuk, le chat tigré</dd></div>
+          <div><dt>L'Escala</dt><dd id="t-spain" class="pending">bon en attente</dd></div>
+        </dl>
+        <div class="t-perf"></div>
+        <div class="t-stub">
+          <button class="send" id="send" type="button" disabled>Composter et copier pour Matthieu</button>
+          <p class="status" id="status" role="status">Choisis au moins un endroit pour composter.</p>
+          <textarea class="fallback" id="fallback" hidden readonly aria-label="Texte du billet à copier"></textarea>
+        </div>
+        <div class="stamp" id="stamp" hidden>Composté<span id="stamp-date"></span></div>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    <span class="sig">— Matthieu</span>
+    <span>Écrit à Lyon, assis sur un carton marqué « cuisine ».</span>
+  </footer>
+</div>
+
+<nav class="bar" id="bar" aria-label="Progression">
+  <div class="bar-inner">
+    <div class="bar-text">
+      <span class="dots" aria-hidden="true"><i id="dot-1"></i><i id="dot-2"></i><i id="dot-3"></i><i id="dot-4"></i></span>
+      <b id="bar-summary">Choisis où on se voit</b>
+    </div>
+    <button class="bar-btn" id="bar-btn" type="button">Mon billet</button>
+  </div>
+</nav>
+
+<script>
+{
+  const PLACES = {
+    bruges: {
+      kicker: "Flandre · chez toi", title: "Je monte à Bruges", color: "#F2B33D",
+      desc: "Tu me fais visiter ta nouvelle ville, et je fais enfin la connaissance de Pamuk. J'aurais bien apporté du chocolat, mais c'est toi qui vis au pays du chocolat maintenant. Alors j'arrive avec un saucisson de Lyon.",
+      facts: ["Lyon → Bruges ≈ 5 h de train"], note: "Je fais la route, comme promis la dernière fois.",
+      from: "Lyon", to: "Bruges", label: "Matthieu monte à Bruges", pamuk: "Pamuk, s'il veut bien de moi"
+    },
+    lyon: {
+      kicker: "Rhône · chez moi", title: "Tu descends à Lyon", color: "#E8337F",
+      desc: "Je te montre mon nouveau quartier, on dîne dans un bouchon, on monte à Fourvière. Les cartons seront déballés, promis. Au moins ceux de la cuisine.",
+      facts: ["Bruges → Lyon ≈ 5 h de train"], note: "",
+      from: "Bruges", to: "Lyon", label: "Liza descend à Lyon", pamuk: "Pamuk garde l'appartement (et le juge)"
+    },
+    paris: {
+      kicker: "Terrain neutre · à mi-chemin", title: "On se retrouve à Paris", color: "#2458B5",
+      desc: "Chacun son train, environ deux heures et demie chacun, et rendez-vous au milieu. Personne ne joue à domicile.",
+      facts: ["Lyon → Paris ≈ 2 h", "Bruges → Paris ≈ 2 h 30 via Bruxelles"], note: "",
+      from: "Bruges & Lyon", to: "Paris", label: "À mi-chemin, à Paris", pamuk: "Pamuk garde l'appartement"
+    },
+    appel: {
+      kicker: "Sans bouger · d'abord", title: "On s'appelle d'abord", color: "#9C98A1",
+      desc: "Entre deux cartons, ça se comprend. On se fait un vrai appel, et on décide du week-end après.",
+      facts: ["Durée : celle que tu veux"], note: "",
+      from: "Bruges & Lyon", to: "Au téléphone", label: "On s'appelle d'abord", pamuk: "Pamuk, en guest star de la visio"
+    }
+  };
+
+  const WHEN = ["Un week-end de janvier", "Plutôt février", "Dès que tu es installée", "Surprends-moi"];
+
+  const ACTIVITIES = {
+    bruges: [
+      { id: "canaux", title: "Les canaux en barque", desc: "Une demi-heure sur l'eau entre les façades en brique. Touristique, assumé.", pack: ["pull", "kway"] },
+      { id: "beffroi", title: "Les 366 marches du Beffroi", desc: "On monte, on souffle, on regarde la ville d'en haut. Le premier arrivé choisit le resto.", pack: ["baskets"] },
+      { id: "frites", title: "Bière et frites", desc: "Une bière brugeoise dans une brasserie au bord de l'eau, puis des frites en cornet. Le régime reprendra lundi.", pack: ["faim"] },
+      { id: "choco", title: "Chocolat chaud au bord d'un canal", desc: "Version hiver : on se réchauffe les mains et on parle de tout.", pack: ["pull"] }
+    ],
+    lyon: [
+      { id: "bouchon", title: "Dîner dans un bouchon", desc: "Quenelle, saucisson brioché, tarte aux pralines. Pas de salade, désolé.", pack: ["faim"] },
+      { id: "fourviere", title: "Fourvière et les traboules", desc: "On grimpe à la basilique pour la vue, on redescend par les passages cachés du Vieux Lyon.", pack: ["baskets"] },
+      { id: "halles", title: "Brunch aux Halles Paul Bocuse", desc: "Fromages, huîtres ou pâtisseries : on goûte tout, on ne choisit rien.", pack: ["faim"] },
+      { id: "appart", title: "La visite de mon appart", desc: "Visite guidée de mes cartons. Ton avis sur la déco sera écouté (un peu).", pack: ["indulgence"] }
+    ],
+    paris: [
+      { id: "musee", title: "Un musée au chaud", desc: "Tu choisis lequel, je fais semblant de tout comprendre.", pack: ["baskets"] },
+      { id: "quais", title: "Balade sur les quais de Seine", desc: "Le soir, avec un vin chaud si on en trouve.", pack: ["pull"] },
+      { id: "diner", title: "Un dîner entre nos deux gares", desc: "Quelque part entre la gare de Lyon et la gare du Nord. Symbolique, non ?", pack: ["faim"] }
+    ],
+    appel: [
+      { id: "soir", title: "Un appel un soir de semaine", desc: "Tu choisis le soir, j'apporte les questions.", pack: ["tel"] },
+      { id: "visio", title: "En visio, avec un verre", desc: "Comme un apéro, mais à 800 km de distance.", pack: ["tel", "plaid"] },
+      { id: "tour", title: "Visite de nos nouveaux apparts", desc: "Chacun fait le tour du sien, caméra à la main. Pamuk a droit de veto.", pack: ["tel"] }
+    ]
+  };
+
+  const PACK = {
+    bruges: [["baskets", "De bonnes baskets pour les pavés"], ["kway", "Un k-way, c'est la Belgique"], ["pull", "Un gros pull, c'est l'hiver"], ["faim", "Un appétit de frites"], ["pamuk", "Pamuk prévenu de mon arrivée"]],
+    lyon: [["baskets", "De bonnes baskets pour les pentes"], ["pull", "Un gros pull, c'est l'hiver"], ["faim", "Un appétit de bouchon"], ["indulgence", "De l'indulgence pour mes cartons"]],
+    paris: [["baskets", "De bonnes baskets"], ["pull", "Un gros pull, c'est l'hiver"], ["faim", "Un vrai appétit"], ["playlist", "Une playlist pour le train"]],
+    appel: [["tel", "Un téléphone chargé"], ["plaid", "Un plaid et un thé"], ["questions", "Tes questions pièges"]]
+  };
+
+  const MEOWS = ["Miaou ?", "Bruges ? Il y a des pigeons là-bas ?", "Traduction : dis oui.", "Moi je vote Bruges, je ne bouge pas.", "Il a parlé de saucisson ?", "800 km, c'est rien pour un chat.", "Miaou."];
+
+  const state = { place: null, when: null, acts: new Set(), pack: new Set(), spain: null };
+  const $ = (id) => document.getElementById(id);
+  const phone = window.matchMedia("(max-width: 900px)");
+  const calm = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const scrollToId = (id) => $(id).scrollIntoView({ behavior: calm.matches ? "auto" : "smooth", block: "start" });
+
+  $("places").innerHTML = Object.entries(PLACES).map(([id, p]) => `
+    <label class="choice">
+      <input type="radio" name="place" id="place-${id}" value="${id}">
+      <span class="choice-body">
+        <svg class="blaze" viewBox="0 0 34 24" aria-hidden="true"><rect x="1" y="1" width="32" height="22" rx="2" fill="#FFFFFF" stroke="#E3B8CA"/><rect x="7" y="8" width="20" height="8" rx="2" fill="${p.color}"/></svg>
+        <span class="mono kicker">${p.kicker}</span>
+        <h3>${p.title}</h3>
+        <p>${p.desc}</p>
+        <span class="facts">${p.facts.map((f) => `<span>${f}</span>`).join("")}</span>
+        ${p.note ? `<span class="aside-note">${p.note}</span>` : ""}
+      </span>
+    </label>`).join("");
+
+  $("when").innerHTML = WHEN.map((w, i) => `<label class="pill"><input type="radio" name="when" id="when-${i}" value="${w}"><span>${w}</span></label>`).join("");
+
+  function renderActivities() {
+    const box = $("activities");
+    if (!state.place) { box.innerHTML = '<p class="empty">Choisis d\'abord où on se voit, et les idées apparaissent ici.</p>'; return; }
+    box.innerHTML = '<div class="choices cols">' + ACTIVITIES[state.place].map((a) => `
+      <label class="choice">
+        <input type="checkbox" id="act-${a.id}" value="${a.id}" ${state.acts.has(a.id) ? "checked" : ""}>
+        <span class="choice-body">
+          <h3>${a.title}</h3>
+          <span class="tick" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 12 12"><path d="M2 6.5l2.5 2.5L10 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          <p>${a.desc}</p>
+        </span>
+      </label>`).join("") + "</div>";
+    box.querySelectorAll("input").forEach((input) => input.addEventListener("change", () => {
+      const act = ACTIVITIES[state.place].find((a) => a.id === input.value);
+      if (input.checked) { state.acts.add(act.id); act.pack.forEach((p) => state.pack.add(p)); renderPack(); }
+      else state.acts.delete(act.id);
+      renderTicket();
+    }));
+  }
+
+  function renderPack() {
+    const box = $("pack");
+    if (!state.place) { box.innerHTML = '<p class="empty">Le sac se remplit selon le programme.</p>'; return; }
+    box.innerHTML = '<div class="pack">' + PACK[state.place].map(([id, label]) => `
+      <label class="pill"><input type="checkbox" id="pack-${state.place}-${id}" value="${id}" ${state.pack.has(id) ? "checked" : ""}><span>${label}</span></label>`).join("") + "</div>";
+    box.querySelectorAll("input").forEach((input) => input.addEventListener("change", () => {
+      input.checked ? state.pack.add(input.value) : state.pack.delete(input.value);
+      renderTicket();
+    }));
+  }
+
+  function setField(el, text, fallback) {
+    el.textContent = text || fallback;
+    el.classList.toggle("pending", !text);
+  }
+
+  const chosen = () => {
+    if (!state.place) return { acts: [], pack: [] };
+    return {
+      acts: ACTIVITIES[state.place].filter((a) => state.acts.has(a.id)).map((a) => a.title),
+      pack: PACK[state.place].filter(([id]) => state.pack.has(id)).map(([, label]) => label)
+    };
+  };
+
+  function renderTicket() {
+    const place = state.place && PLACES[state.place];
+    const { acts, pack } = chosen();
+    $("t-from").textContent = place ? place.from : "Bruges & Lyon";
+    setField($("t-to"), place && place.to, "à choisir");
+    setField($("t-when"), state.when, "à choisir");
+    setField($("t-prog"), acts.join(" · "), "à composer");
+    setField($("t-pack"), pack.join(" · "), "rien pour l'instant");
+    $("t-pamuk").textContent = place ? place.pamuk : "Pamuk, le chat tigré";
+    setField($("t-spain"), state.spain, "bon en attente");
+    $("send").disabled = !place;
+
+    $("dot-1").classList.toggle("on", !!place);
+    $("dot-2").classList.toggle("on", !!state.when);
+    $("dot-3").classList.toggle("on", acts.length > 0);
+    $("dot-4").classList.toggle("on", pack.length > 0);
+    let summary = "Choisis où on se voit";
+    if (place) summary = place.to + (acts.length ? ` · ${acts.length} idée${acts.length > 1 ? "s" : ""}` : "");
+    if (!$("stamp").hidden) summary = "Billet composté ✓";
+    $("bar-summary").textContent = summary;
+
+    if (!$("stamp").hidden) return;
+    $("status").className = "status";
+    $("status").textContent = place ? "Ton billet est prêt quand tu l'es." : "Choisis au moins un endroit pour composter.";
+  }
+
+  function ticketText() {
+    const place = PLACES[state.place];
+    const { acts, pack } = chosen();
+    return [
+      "🎟️ Mon billet Bruges ⇄ Lyon",
+      "",
+      "Où : " + place.label,
+      "Quand : " + (state.when || "on en parle"),
+      "Programme : " + (acts.length ? acts.join(", ") : "on improvise"),
+      "Dans le sac : " + (pack.length ? pack.join(", ") : "rien, je voyage léger"),
+      "Pamuk : " + place.pamuk,
+      "L'Escala : " + (state.spain || "on verra"),
+      "",
+      "— Liza"
+    ].join("\n");
+  }
+
+  function done(message) {
+    $("status").className = "status ok";
+    $("status").textContent = message;
+  }
+
+  $("send").addEventListener("click", async () => {
+    if (!state.place) return;
+    const text = ticketText();
+    const d = new Date();
+    const pad = (n) => String(n).padStart(2, "0");
+    $("stamp-date").textContent = `${pad(d.getDate())}·${pad(d.getMonth() + 1)}·${String(d.getFullYear()).slice(2)}`;
+    const el = $("stamp");
+    el.hidden = true; void el.offsetWidth; el.hidden = false;
+    renderTicket();
+    try {
+      await navigator.clipboard.writeText(text);
+      done("Billet copié : colle-le dans notre conversation.");
+    } catch (err) {
+      const area = $("fallback");
+      area.value = text;
+      area.hidden = false;
+      area.select();
+      done("Copie ce texte et envoie-le-moi dans notre conversation.");
+    }
+  });
+
+  document.querySelectorAll('input[name="place"]').forEach((input) => input.addEventListener("change", () => {
+    const first = !state.place;
+    state.place = input.value;
+    state.acts.clear();
+    state.pack.clear();
+    if (input.value === "bruges") state.pack.add("pamuk");
+    $("stamp").hidden = true;
+    renderActivities();
+    renderPack();
+    renderTicket();
+    if (first && phone.matches) setTimeout(() => scrollToId("step-quand"), 250);
+  }));
+
+  document.querySelectorAll('input[name="when"]').forEach((input) => input.addEventListener("change", () => { state.when = input.value; renderTicket(); }));
+  document.querySelectorAll('input[name="spain"]').forEach((input) => input.addEventListener("change", () => { state.spain = input.value; renderTicket(); }));
+
+  let meow = 0;
+  $("pamuk").addEventListener("click", () => {
+    meow = (meow + 1) % MEOWS.length;
+    const bubble = $("bubble");
+    bubble.textContent = MEOWS[meow];
+    bubble.classList.remove("pop"); void bubble.offsetWidth; bubble.classList.add("pop");
+  });
+
+  $("bar-btn").addEventListener("click", () => scrollToId("ticket-col"));
+
+  if ("IntersectionObserver" in window) {
+    const barWatch = new IntersectionObserver((entries) => entries.forEach((e) => $("bar").classList.toggle("away", e.isIntersecting)), { threshold: 0.15 });
+    barWatch.observe($("ticket"));
+  }
+
+  renderActivities();
+  renderPack();
+  renderTicket();
+}
+</script>
+</body>
+</html>
